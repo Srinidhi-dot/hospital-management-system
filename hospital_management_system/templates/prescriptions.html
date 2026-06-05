@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prescriptions</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+<h1>Prescription Management</h1>
+</header>
+
+<div class="container">
+
+<form method="POST">
+
+<input type="text"
+name="patient_name"
+placeholder="Patient Name"
+required>
+
+<input type="text"
+name="doctor_name"
+placeholder="Doctor Name"
+required>
+
+<textarea
+name="medicines"
+placeholder="Medicines"
+required>
+</textarea>
+
+<textarea
+name="notes"
+placeholder="Doctor Notes"
+required>
+</textarea>
+
+<button type="submit">
+Save Prescription
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Patient</th>
+<th>Doctor</th>
+<th>Medicines</th>
+<th>Notes</th>
+</tr>
+
+{% for p in prescriptions %}
+
+<tr>
+<td>{{ p[0] }}</td>
+<td>{{ p[1] }}</td>
+<td>{{ p[2] }}</td>
+<td>{{ p[3] }}</td>
+<td>{{ p[4] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

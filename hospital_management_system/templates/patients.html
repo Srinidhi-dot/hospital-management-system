@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patients</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+<h1>Patients</h1>
+</header>
+
+<div class="container">
+
+<form method="POST">
+
+<input type="text" name="name"
+placeholder="Patient Name" required>
+
+<input type="number" name="age"
+placeholder="Age" required>
+
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input type="text" name="disease"
+placeholder="Disease" required>
+
+<input type="text" name="phone"
+placeholder="Phone Number" required>
+
+<button type="submit">Add Patient</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Disease</th>
+<th>Phone</th>
+<th>Report</th>
+</tr>
+
+{% for p in patients %}
+
+<tr>
+<td>{{ p[0] }}</td>
+<td>{{ p[1] }}</td>
+<td>{{ p[2] }}</td>
+<td>{{ p[3] }}</td>
+<td>{{ p[4] }}</td>
+<td>{{ p[5] }}</td>
+
+<td>
+<a href="/generate_report/{{ p[0] }}">
+<button>PDF</button>
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Billing System</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+<h1>Billing System</h1>
+</header>
+
+<div class="container">
+
+<form method="POST">
+
+<input type="text"
+name="patient_name"
+placeholder="Patient Name"
+required>
+
+<input type="number"
+step="0.01"
+name="amount"
+placeholder="Amount"
+required>
+
+<select name="payment_status">
+
+<option value="Paid">
+Paid
+</option>
+
+<option value="Pending">
+Pending
+</option>
+
+</select>
+
+<button type="submit">
+Generate Bill
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Patient</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+
+{% for b in billing %}
+
+<tr>
+<td>{{ b[0] }}</td>
+<td>{{ b[1] }}</td>
+<td>{{ b[2] }}</td>
+<td>{{ b[3] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

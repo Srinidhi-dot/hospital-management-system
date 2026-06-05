@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+<h1>Dashboard</h1>
+</header>
+
+<div class="container">
+
+<a href="/patients"><button>Patients</button></a>
+
+<a href="/appointments">
+<button>Appointments</button>
+</a>
+
+<a href="/prescriptions">
+<button>Prescriptions</button>
+</a>
+
+<a href="/billing">
+<button>Billing</button>
+</a>
+
+<a href="/logout">
+<button>Logout</button>
+</a>
+
+<a href="/admin">
+<button>Admin Panel</button>
+</a>
+
+</div>
+
+</body>
+</html>

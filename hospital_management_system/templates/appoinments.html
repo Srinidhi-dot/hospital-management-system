@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Appointments</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+<h1>Doctor Appointments</h1>
+</header>
+
+<div class="container">
+
+<form method="POST">
+
+<input type="text"
+name="patient_name"
+placeholder="Patient Name"
+required>
+
+<input type="text"
+name="doctor_name"
+placeholder="Doctor Name"
+required>
+
+<input type="date"
+name="appointment_date"
+required>
+
+<input type="time"
+name="appointment_time"
+required>
+
+<button type="submit">
+Book Appointment
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Patient Name</th>
+<th>Doctor Name</th>
+<th>Date</th>
+<th>Time</th>
+</tr>
+
+{% for a in appointments %}
+
+<tr>
+<td>{{ a[0] }}</td>
+<td>{{ a[1] }}</td>
+<td>{{ a[2] }}</td>
+<td>{{ a[3] }}</td>
+<td>{{ a[4] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

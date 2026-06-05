@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medical Report</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+<h1>Medical Report</h1>
+</header>
+
+<div class="container">
+
+<h2>Patient Details</h2>
+
+<p><strong>Name:</strong> {{ patient[1] }}</p>
+
+<p><strong>Age:</strong> {{ patient[2] }}</p>
+
+<p><strong>Gender:</strong> {{ patient[3] }}</p>
+
+<p><strong>Disease:</strong> {{ patient[4] }}</p>
+
+<p><strong>Phone:</strong> {{ patient[5] }}</p>
+
+<a href="/generate_report/{{ patient[0] }}">
+<button>
+Download PDF Report
+</button>
+</a>
+
+</div>
+
+</body>
+</html>
